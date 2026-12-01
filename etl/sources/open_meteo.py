@@ -29,6 +29,7 @@ def get_forecasts(
 ):
     settings = config["open_meteo"]
 
+    
     params = {
         "latitude": ",".join(
             str(lat) for lat, lon in coordinates
@@ -38,10 +39,9 @@ def get_forecasts(
         ),
         "hourly": ",".join(settings["hourly"]),
         "forecast_days": settings["forecast_days"],
-        "timezone": "UTC",
-        "models": "auto",
-        "cell_selection": "nearest"
+        "timezone": "UTC"
     }
+
 
     response = session.get(
         settings["url"],
@@ -49,7 +49,17 @@ def get_forecasts(
         timeout=120
     )
 
-    response.raise_for_status()
+    if not response.ok:
+        try:
+            error = response.json()
+            reason = error.get("reason", response.text)
+        except ValueError:
+            reason = response.text
+
+        raise RuntimeError(
+            f"Open-Meteo API error ({response.status_code}): {reason}"
+        )
+
     data = response.json()
 
     return data if isinstance(data, list) else [data]
