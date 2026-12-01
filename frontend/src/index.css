@@ -1,14 +1,30 @@
-html,
-body,
-#root {
-  margin: 0;
-  width: 100%;
-  min-height: 100%;
+* {
+  box-sizing: border-box;
 }
 
 body {
-  font-family:
-    Arial,
-    Helvetica,
-    sans-serif;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  background-color: #0f172a;
+  color: white;
+  padding: 16px 24px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.map-container {
+  flex: 1;
+  min-height: 0;
 }

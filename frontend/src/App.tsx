@@ -1,60 +1,15 @@
-import { useEffect, useState } from "react";
+import WeatherMap from "./components/WeatherMap";
 
-import { getHealth, getForecastTimes } from "./api/weather";
-
-
-function App() {
-  const [status, setStatus] = useState(
-    "Checking..."
-  );
-
-  const [times, setTimes] = useState(
-    "Checking..."
-  );
-
-
-  useEffect(() => {
-
-    async function checkApi() {
-      try {
-        const data = await getHealth();
-
-        setStatus(data.status);
-
-      } catch {
-        setStatus("API unavailable");
-      }
-    }
-
-    async function getForecast() {
-      try {
-        const data = await getForecastTimes();
-
-        setTimes(data.times);
-
-      } catch {
-        setTimes("API unavailable");
-      }
-    }
-
-
-    checkApi();
-    getForecast();
-
-  }, []);
-
-
+export default function App() {
   return (
-    <div>
-      <h1>WeatherMapping</h1>
+    <div className="app">
+      <header className="header">
+        <h1>WeatherMapping</h1>
+      </header>
 
-      <p>
-        API status: {status}
-        Forecast times: {times}
-      </p>
+      <main className="map-container">
+        <WeatherMap />
+      </main>
     </div>
   );
 }
-
-
-export default App;
