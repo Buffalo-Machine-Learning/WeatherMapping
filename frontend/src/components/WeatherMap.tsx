@@ -1,31 +1,43 @@
+import { useEffect } from "react";
+
 import {
   MapContainer,
   TileLayer,
   CircleMarker,
   Tooltip,
-  Popup
+  Popup,
+  useMap
 } from "react-leaflet";
+
+import {
+  weatherLayers,
+  getWeatherColor
+} from "../utils/weatherLayers";
 
 import "leaflet/dist/leaflet.css";
 
-const weatherData = [
-  { id: 1, latitude: 42.8864, longitude: -78.8784, temperature: 34 },
-  { id: 2, latitude: 43.1566, longitude: -77.6088, temperature: 30 },
-  { id: 3, latitude: 43.0481, longitude: -76.1474, temperature: 29 },
-  { id: 4, latitude: 41.4993, longitude: -81.6944, temperature: 38 },
-  { id: 5, latitude: 40.4406, longitude: -79.9959, temperature: 42 }
-];
+function MapController({ location }) {
+  const map = useMap();
 
-function getTemperatureColor(temperature) {
-  if (temperature <= 32) return "#2563eb";
-  if (temperature <= 50) return "#06b6d4";
-  if (temperature <= 65) return "#22c55e";
-  if (temperature <= 80) return "#eab308";
-  if (temperature <= 95) return "#f97316";
-  return "#dc2626";
+  useEffect(() => {
+    map.flyTo(
+      [location.latitude, location.longitude],
+      8,
+      { duration: 1.5 }
+    );
+  }, [location, map]);
+
+  return null;
 }
 
-export default function WeatherMap() {
+export default function WeatherMap({
+  data,
+  selectedLocation,
+  selectedLayer,
+  onLocationSelect
+}) {
+  const layer = weatherLayers[selectedLayer];
+
   return (
     <MapContainer
       center={[42.5, -78.5]}
@@ -34,32 +46,52 @@ export default function WeatherMap() {
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
 
-      {weatherData.map((point) => (
-        <CircleMarker
-          key={point.id}
-          center={[point.latitude, point.longitude]}
-          radius={12}
-          pathOptions={{
-            color: getTemperatureColor(point.temperature),
-            fillColor: getTemperatureColor(point.temperature),
-            fillOpacity: 0.8
-          }}
-        >
-          <Tooltip permanent direction="top">
-            {point.temperature}°F
-          </Tooltip>
+      <MapController location={selectedLocation} />
 
-          <Popup>
-            <strong>Weather Observation</strong>
-            <p>Latitude: {point.latitude}</p>
-            <p>Longitude: {point.longitude}</p>
-            <p>Temperature: {point.temperature}°F</p>
-          </Popup>
-        </CircleMarker>
-      ))}
+      {data.map((point) => {
+        const value = point[selectedLayer];
+        const color = getWeatherColor(value, selectedLayer);
+
+        return (
+          <CircleMarker
+            key={point.id}
+            center={[point.latitude, point.longitude]}
+            radius={point.id === selectedLocation.id ? 16 : 12}
+            pathOptions={{
+              color: "#ffffff",
+              weight: 2,
+              fillColor: color,
+              fillOpacity: 0.9
+            }}
+            eventHandlers={{
+              click: () => onLocationSelect(point)
+            }}
+          >
+            <Tooltip permanent direction="top">
+              {value} {layer.unit}
+            </Tooltip>
+
+            <Popup>
+              <strong>{point.name}</strong>
+
+              <p>
+                {layer.label}: {value} {layer.unit}
+              </p>
+
+              <p>
+                Forecast: +{point.forecast_hour} hours
+              </p>
+
+              <p>
+                Coordinates: {point.latitude}, {point.longitude}
+              </p>
+            </Popup>
+          </CircleMarker>
+        );
+      })}
     </MapContainer>
   );
 }
