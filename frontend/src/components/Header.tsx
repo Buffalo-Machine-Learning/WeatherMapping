@@ -1,6 +1,12 @@
 import { CloudSun } from "lucide-react";
 
-export default function Header() {
+export default function Header({ mode }) {
+  const statusLabels = {
+    connecting: "Connecting",
+    fake: "Fake mode",
+    live: "Live mode"
+  };
+
   return (
     <header className="header">
       <div className="brand">
@@ -12,9 +18,9 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="header-status">
+      <div className={`header-status ${mode}`}>
         <span className="status-dot" />
-        Demo data
+        {statusLabels[mode]}
       </div>
     </header>
   );

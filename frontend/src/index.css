@@ -385,3 +385,83 @@ input:focus-visible {
     display: none;
   }
 }
+
+/* API connection status */
+
+.api-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.api-banner.fake {
+  background: #422b12;
+  color: #fbbf24;
+  border-bottom: 1px solid #854d0e;
+}
+
+.api-banner.connecting {
+  background: #172554;
+  color: #93c5fd;
+  border-bottom: 1px solid #1e40af;
+}
+
+.api-banner svg {
+  flex-shrink: 0;
+}
+
+.api-banner p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Header status indicators */
+
+.header-status.live {
+  color: #4ade80;
+}
+
+.header-status.live .status-dot {
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade8050;
+}
+
+.header-status.fake {
+  color: #fbbf24;
+}
+
+.header-status.fake .status-dot {
+  background: #fbbf24;
+}
+
+.header-status.connecting .status-dot {
+  background: #60a5fa;
+  animation: pulse 1.5s infinite;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+.empty-state {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}

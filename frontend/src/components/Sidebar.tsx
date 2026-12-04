@@ -6,7 +6,8 @@ export default function Sidebar({
   selectedLocation,
   setSelectedLocation,
   selectedLayer,
-  setSelectedLayer
+  setSelectedLayer,
+  mode
 }) {
   return (
     <aside className="sidebar">
@@ -64,9 +65,19 @@ export default function Sidebar({
 
       <div className="sidebar-footer">
         <small>Data source</small>
-        <strong>Open-Meteo</strong>
-        <small>Simulated hourly forecasts</small>
-      </div>
+
+        <strong>
+            {mode === "live"
+            ? "Open-Meteo"
+            : "Simulated data"}
+        </strong>
+
+        <small>
+            {mode === "live"
+            ? "Live hourly forecasts"
+            : "Development and testing"}
+        </small>
+        </div>
     </aside>
   );
 }
