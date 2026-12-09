@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import WeatherMap from "./components/WeatherMap";
-import Timeline from "./components/Timeline";
+import Timeline from "./components/TimeLine";
 import ApiStatus from "./components/ApiStatus";
 
 import useWeatherData from "./hooks/useWeatherData";
