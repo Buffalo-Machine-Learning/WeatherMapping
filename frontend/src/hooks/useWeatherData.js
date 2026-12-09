@@ -12,16 +12,21 @@ import {
 } from "../data/mockWeather";
 
 const RETRY_INTERVAL = 30000;
+const FORCE_FAKE_MODE = import.meta.env.VITE_FAKE_MODE === "true";
 
 export default function useWeatherData() {
   const [data, setData] = useState({
     locations: mockLocations,
     weatherData: mockWeatherData,
-    mode: "connecting",
+    mode: FORCE_FAKE_MODE ? "fake" : "connecting",
     error: null
   });
 
   useEffect(() => {
+    if (FORCE_FAKE_MODE) {
+      return;
+    }
+
     let active = true;
     let retryTimer;
 

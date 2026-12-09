@@ -1,5 +1,21 @@
-*config.yaml
-
+# Python
+.venv/
 **/__pycache__/
+*.pyc
 
-**/.env
+# Node
+node_modules/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!frontend/.env.production
+
+# Private database configuration
+*config.yaml
+config.local.yaml
+
+# Logs
+*.log
